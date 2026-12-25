@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عام جديد سعيد | عواد ونهى — 𝕵 𝖔 𝖊 𝖊</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #ffd700;
+            --rose: #ff7eb3;
+            --cyan: #7afcff;
+            --glass: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.22);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #06040f;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .ultra-bg {
+            position: fixed;
+            inset: -8%;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 18% 22%, rgba(255, 215, 0, 0.2), transparent 38%),
+                radial-gradient(circle at 82% 28%, rgba(255, 126, 179, 0.22), transparent 42%),
+                radial-gradient(circle at 50% 78%, rgba(122, 252, 255, 0.16), transparent 45%),
+                linear-gradient(135deg, #070514 0%, #171038 45%, #0b071d 100%);
+            animation: auroraShift 20s ease-in-out infinite alternate;
+            transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+            transition: transform 0.25s ease-out;
+        }
+
+        @keyframes auroraShift {
+            0% { filter: hue-rotate(0deg) saturate(1.1); }
+            50% { filter: hue-rotate(16deg) saturate(1.28); }
+            100% { filter: hue-rotate(-12deg) saturate(1.15); }
+        }
+
+        #stars-canvas, #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #stars-canvas { z-index: 1; }
+        #fx-canvas { z-index: 5; }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 4px;
+            width: 0%;
+            z-index: 20;
+            background: linear-gradient(90deg, var(--gold), var(--rose), var(--cyan));
+        }
+
+        .container {
+            position: relative;
+            z-index: 3;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 44px 22px 92px;
+            text-align: center;
+        }
+
+        .top-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 24px;
+            border-radius: 999px;
+            background: rgba(255, 215, 0, 0.14);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 18px;
+        }
+
+        .main-title {
+            font-family: 'Amiri', serif;
+            font-size: clamp(2.3rem, 5vw, 3.8rem);
+            line-height: 1.28;
+            text-shadow: 0 0 24px rgba(255, 126, 179, 0.55);
+            margin-bottom: 14px;
+        }
+
+        .lead-text {
+            max-width: 780px;
+            margin: 0 auto 28px;
+            color: #efeaff;
+            font-size: 1.12rem;
+            line-height: 1.95;
+        }
+
+        /* العداد الزمني الديجتال الواقعي المتحرك */
+        .digital-clock-shell {
+            max-width: 760px;
+            margin: 0 auto 38px;
+            padding: 20px;
+            border-radius: 26px;
+            background: linear-gradient(160deg, rgba(16, 13, 38, 0.92), rgba(7, 5, 20, 0.95));
+            border: 1px solid rgba(122, 252, 255, 0.35);
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(122, 252, 255, 0.08);
+            backdrop-filter: blur(16px);
+        }
+
+        .clock-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            font-size: 0.92rem;
+            color: #d8d4f2;
+        }
+
+        .live-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .live-dot::before {
+            content: '';
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 12px var(--cyan);
+            animation: blinkDot 1s infinite alternate;
+        }
+
+        @keyframes blinkDot {
+            from { opacity: 0.35; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+
+        .countdown-box {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(74px, 1fr));
+            gap: 12px;
+            direction: ltr;
+        }
+
+        .time-unit {
+            position: relative;
+            background: linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.34);
+            border-radius: 18px;
+            padding: 14px 8px 12px;
+            overflow: hidden;
+        }
+
+        .time-unit::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 1px;
+            background: rgba(0, 0, 0, 0.45);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .digit-wrap {
+            position: relative;
+            height: 2.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .time-unit span {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-shadow: 0 0 18px rgba(255, 215, 0, 0.55);
+            display: inline-block;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+        }
+
+        .time-unit span.tick-anim {
+            animation: digitFlip 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes digitFlip {
+            0% { transform: translateY(-70%) rotateX(65deg); opacity: 0.2; }
+            60% { transform: translateY(8%) rotateX(-12deg); opacity: 1; }
+            100% { transform: translateY(0) rotateX(0deg); opacity: 1; }
+        }
+
+        .time-unit small {
+            position: relative;
+            z-index: 2;
+            display: block;
+            margin-top: 4px;
+            color: #dcd8f5;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+        }
+
+        .year-bar-wrap {
+            margin-top: 14px;
+            text-align: right;
+        }
+
+        .year-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: #cfcbe8;
+            margin-bottom: 6px;
+        }
+
+        .year-bar-track {
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .year-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--cyan), var(--gold), var(--rose));
+            transition: width 0.6s ease;
+        }
+
+        .names-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 24px;
+            margin: 28px 0 40px;
+        }
+
+        .name-card {
+            position: relative;
+            background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            border-radius: 26px;
+            padding: 30px 24px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .name-card::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,215,0,0.22), transparent, rgba(255,126,179,0.22), transparent);
+            animation: spinHalo 16s linear infinite;
+            pointer-events: none;
+        }
+
+        .name-card > * { position: relative; z-index: 1; }
+
+        @keyframes spinHalo {
+            to { transform: rotate(360deg); }
+        }
+
+        .name-card:hover { transform: translateY(-6px); }
+
+        .role-tag {
+            color: var(--rose);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .fancy-name {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: clamp(1.8rem, 3.3vw, 2.45rem);
+            line-height: 1.75;
+            background: linear-gradient(90deg, #ffd700, #fff, #ff7eb3, #7afcff, #ffd700);
+            background-size: 260% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 7s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 260% center; }
+        }
+
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 42px;
+        }
+
+        .btn {
+            font-family: 'Cairo', sans-serif;
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 11px 20px;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: 0.2s ease;
+        }
+
+        .btn:hover {
+            background: rgba(255, 215, 0, 0.22);
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            font-family: 'Amiri', serif;
+            font-size: 2.35rem;
+            color: var(--gold);
+            margin: 50px 0 10px;
+        }
+
+        .section-sub {
+            color: #d9d5f2;
+            margin-bottom: 24px;
+            font-size: 1.02rem;
+        }
+
+        .glass-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 26px 22px;
+            text-align: right;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .glass-card:hover { border-color: rgba(255, 126, 179, 0.65); }
+
+        .glass-card .icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .glass-card h3 {
+            color: var(--gold);
+            font-size: 1.35rem;
+            margin-bottom: 8px;
+        }
+
+        .glass-card p {
+            color: #f6f5ff;
+            line-height: 1.95;
+            font-size: 1.02rem;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 16px;
+        }
+
+        .milestone {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(122, 252, 255, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: right;
+            backdrop-filter: blur(10px);
+        }
+
+        .milestone strong {
+            color: var(--cyan);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 18px;
+        }
+
+        .gift-card {
+            background: linear-gradient(160deg, rgba(255,215,0,0.13), rgba(255,126,179,0.08));
+            backdrop-filter: blur(12px);
+            border: 2px dashed rgba(255, 215, 0, 0.55);
+            border-radius: 22px;
+            padding: 24px 18px;
+            transition: transform 0.25s ease;
+        }
+
+        .gift-card:hover {
+            transform: translateY(-5px);
+            border-style: solid;
+        }
+
+        .gift-card.opened {
+            border-style: solid;
+            border-color: var(--rose);
+        }
+
+        .gift-emoji { font-size: 3rem; margin-bottom: 8px; }
+
+        .gift-body {
+            display: none;
+            margin-top: 10px;
+            line-height: 1.85;
+            font-size: 0.98rem;
+        }
+
+        .gift-card.opened .gift-body { display: block; }
+        .gift-card.opened .gift-prompt { display: none; }
+
+        .notes-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .note-pill {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 215, 0, 0.28);
+            border-radius: 18px;
+            padding: 16px;
+            text-align: right;
+            line-height: 1.8;
+        }
+
+        .wish-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .wish-form input {
+            flex: 1 1 280px;
+            max-width: 460px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            outline: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            z-index: 15;
+            background: rgba(18, 14, 42, 0.9);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            color: var(--gold);
+            padding: 9px 15px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        footer {
+            margin-top: 64px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            color: #d2cee9;
+            line-height: 1.9;
+        }
+
+        .signature {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scroll-progress" id="scroll-progress"></div>
+    <div class="ultra-bg" id="ultra-bg"></div>
+    <canvas id="stars-canvas"></canvas>
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- أغنية Happy Christmas في الخلفية بدون مشغل ظاهر -->
+    <audio id="christmas-audio" loop preload="auto">
+        <source src="happy-christmas.mp3" type="audio/mpeg">
+        <source src="https://cdn.pixabay.com/download/audio/2022/12/06/audio_8b6d7c5a3f.mp3?filename=we-wish-you-a-merry-christmas-126685.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="toast" id="toast"></div>
+
+    <main class="container">
+        <div class="top-badge">🎄 Happy Christmas &amp; عام جديد سعيد 🎆</div>
+
+        <h1 class="main-title">البيت اللي أتربيت فيه.. والسند اللي مبيتغيرش</h1>
+        <p class="lead-text">
+            سنة بتعدي وسنة بتبدأ، وأنا طول الوقت عارف إن أكبر مكسب ليا مش أرقام ولا أيام، إنما وجودكم في ضهري. الصفحة دي معمولة ليكم أنتم وبس، من قلب بيحبكم وبيقدّر كل تفصيلة عملتوها عشاني.
+        </p>
+
+        <section class="digital-clock-shell" aria-label="العد التنازلي الديجتال للسنة الجديدة">
+            <div class="clock-header">
+                <span class="live-dot">عد تنازلي حي لبداية 2027</span>
+                <span id="live-clock">00:00:00</span>
+            </div>
+
+            <div class="countdown-box">
+                <div class="time-unit">
+                    <div class="digit-wrap"><span id="days">00</span></div>
+                    <small>يوم</small>
+                </div>
+                <div class="time-unit">
+                    <div class="digit-wrap"><span id="hours">00</span></div>
+                    <small>ساعة</small>
+                </div>
+                <div class="time-unit">
+                    <div class="digit-wrap"><span id="minutes">00</span></div>
+                    <small>دقيقة</small>
+                </div>
+                <div class="time-unit">
+                    <div class="digit-wrap"><span id="seconds">00</span></div>
+                    <small>ثانية</small>
+                </div>
+            </div>
+
+            <div class="year-bar-wrap">
+                <div class="year-bar-label">
+                    <span>نسبة اكتمال عام 2026</span>
+                    <span id="year-pct">0%</span>
+                </div>
+                <div class="year-bar-track">
+                    <div class="year-bar-fill" id="year-bar-fill"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="names-grid">
+            <div class="name-card">
+                <div class="role-tag">👑 أبويا وسندي وضهري</div>
+                <div class="fancy-name">عَوَّاد جُمعَة عَبدُ الجَيِّد</div>
+            </div>
+            <div class="name-card">
+                <div class="role-tag">🌹 أمي ودعوتي وبركة البيت</div>
+                <div class="fancy-name">نُهَى عَلِي مُحَمَّد أَحمَد</div>
+            </div>
+        </section>
+
+        <div class="controls-bar">
+            <button class="btn" type="button" onclick="launchFireworksBurst(7)">🎆 ألعاب نارية</button>
+            <button class="btn" type="button" onclick="openAllGifts()">🎁 افتح كل الهدايا</button>
+            <button class="btn" type="button" onclick="toggleAudioMute()" id="mute-btn">🔇 كتم / تشغيل الأغنية</button>
+            <button class="btn" type="button" onclick="copyFamilyGreeting()">📋 نسخ تهنئة العيلة</button>
+        </div>
+
+        <h2 class="section-title">بطاقات من القلب</h2>
+        <p class="section-sub">حركة إمالة ثلاثية الأبعاد — كل كلمة مكتوبة بصدق ومن غير تكلف</p>
+
+        <section class="glass-grid">
+            <article class="glass-card tilt-card">
+                <div class="icon">🤍</div>
+                <h3>شكر من غير حدود</h3>
+                <p>
+                    شكراً على كل مرة تعبتوا فيها وسكتوا عشان متقلقونيش، وعلى كل وقفة جدعة كانت بتقويني لما الدنيا بتضيق. أنا شايف ومقدر كل حاجة، ومهما كبرت هفضل مديون ليكم باللي أنا فيه.
+                </p>
+            </article>
+
+            <article class="glass-card tilt-card">
+                <div class="icon">🕊️</div>
+                <h3>آسف على أي لحظة غلط</h3>
+                <p>
+                    لو في يوم عليّ صوتي، أو قصّرت في سؤال، أو شغلت بالكم بحاجة، أنا بعتذرلكم من كل قلبي. السنة الجديدة تبدأ وصفحتنا نضيفة، ورضاكم عندي أهم من أي حاجة.
+                </p>
+            </article>
+
+            <article class="glass-card tilt-card">
+                <div class="icon">✨</div>
+                <h3>كلام ليكم أنتم وبس</h3>
+                <p>
+                    وجودكم في البيت أمان، وضحكتكم بتصلّح يوم كامل. ربنا يديكم الصحة وطولة العمر، ويبعد عنكم أي تعب، ويجعل السنة دي مليانة راحة بال وفرحة تشوفوها في عيوني.
+                </p>
+            </article>
+        </section>
+
+        <h2 class="section-title">عهد السنة الجديدة</h2>
+        <p class="section-sub">حاجات بسيطة بس معناها كبير في بيتنا</p>
+
+        <section class="timeline">
+            <div class="milestone">
+                <strong>01 • قرب أكتر</strong>
+                مكالمة وقعدة من القلب من غير استعجال، وتفاصيل يومكم دايماً في الأولوية.
+            </div>
+            <div class="milestone">
+                <strong>02 • راحة بال</strong>
+                أقلل أي قلق أو ضغط عليكم، وأكون دايماً خطوة تطمّنكم مش تقلقكم.
+            </div>
+            <div class="milestone">
+                <strong>03 • فرحة تتشاف</strong>
+                إنجازات وخطوات تخليكم رافعين راسكم وتقولوا ده تعبنا اللي طلع نور.
+            </div>
+            <div class="milestone">
+                <strong>04 • دعوة مستمرة</strong>
+                إن ربنا يديم لمتنا وضحكتنا في كل سنة جاية.
+            </div>
+        </section>
+
+        <h2 class="section-title">هدايا السنة الجديدة</h2>
+        <p class="section-sub">دوسوا على كل صندوق عشان تشوفوا مفاجأتكم</p>
+
+        <section class="gifts-grid">
+            <div class="gift-card" onclick="openGift(this)">
+                <div class="gift-emoji">🍽️</div>
+                <div class="gift-prompt">هدية 1 — خروجة عائلية</div>
+                <div class="gift-body">
+                    <strong>خروجة عائلية:</strong> اختياركم أنتم للمكان والوقت، واللمة الحلوة من غير أي استعجال.
+                </div>
+            </div>
+
+            <div class="gift-card" onclick="openGift(this)">
+                <div class="gift-emoji">⚡</div>
+                <div class="gift-prompt">هدية 2 — طلب فوري</div>
+                <div class="gift-body">
+                    <strong>كلمة واحدة منكم:</strong> أي مشوار أو حاجة نفسكم فيها السنة دي هتحصل من غير تأجيل ولا أعذار.
+                </div>
+            </div>
+
+            <div class="gift-card" onclick="openGift(this)">
+                <div class="gift-emoji">📸</div>
+                <div class="gift-prompt">هدية 3 — ألبوم ذكريات</div>
+                <div class="gift-body">
+                    <strong>صور السنة الجديدة:</strong> هنصور لحظاتنا الحلوة ونعملها ذكرى مطبوعة تفضل قدام عينكم طول السنة.
+                </div>
+            </div>
+
+            <div class="gift-card" onclick="openGift(this)">
+                <div class="gift-emoji">🛡️</div>
+                <div class="gift-prompt">هدية 4 — وعد راجل</div>
+                <div class="gift-body">
+                    <strong>وعد قدام ربنا:</strong> أكون قد المسؤولية، وأفرحكم بخطواتي، وأفضل دايماً قريب منكم.
+                </div>
+            </div>
+        </section>
+
+        <h2 class="section-title">دعوات وذكريات السنة دي</h2>
+        <p class="section-sub">اكتبوا دعوة أو أمنية للسنة الجديدة وهتتثبت هنا فوراً</p>
+
+        <div class="notes-wall" id="notes-wall">
+            <div class="note-pill">🌟 ربنا يبارك في عمر بابا وماما ويجعل بيوتنا عامرة بالخير.</div>
+            <div class="note-pill">❤️ سنة فيها أخبار حلوة، وستر، وراحة بال لكل العيلة.</div>
+            <div class="note-pill">🎉 كل سنة وإحنا مع بعض ومفيش حاجة تفرق ضحكتنا.</div>
+        </div>
+
+        <form class="wish-form" onsubmit="addWish(event)">
+            <input type="text" id="wish-input" placeholder="اكتب دعوة أو كلمة حلوة للسنة الجديدة..." required>
+            <button class="btn" type="submit">➕ أضف الدعوة</button>
+        </form>
+
+        <footer>
+            <div>Happy Christmas &amp; Happy New Year — عواد ونهى على راسي من فوق</div>
+            <div class="signature">𝕵 𝖔 𝖊 𝖊</div>
+        </footer>
+    </main>
+
+    <script>
+        const ultraBg = document.getElementById('ultra-bg');
+        const scrollProgress = document.getElementById('scroll-progress');
+        const toast = document.getElementById('toast');
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => { toast.style.opacity = '0'; }, 2000);
+        }
+
+        window.addEventListener('scroll', () => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            scrollProgress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+        }, { passive: true });
+
+        let rafParallax = false;
+        document.addEventListener('mousemove', (e) => {
+            if (rafParallax) return;
+            rafParallax = true;
+            requestAnimationFrame(() => {
+                const nx = (e.clientX / window.innerWidth - 0.5) * -22;
+                const ny = (e.clientY / window.innerHeight - 0.5) * -22;
+                ultraBg.style.setProperty('--px', nx.toFixed(1) + 'px');
+                ultraBg.style.setProperty('--py', ny.toFixed(1) + 'px');
+                rafParallax = false;
+            });
+        }, { passive: true });
+
+        /* العداد الزمني الديجتال المتحرك + الساعة الحية + نسبة اكتمال العام */
+        const prevDigits = { days: null, hours: null, minutes: null, seconds: null };
+
+        function setAnimatedDigit(id, value) {
+            const el = document.getElementById(id);
+            if (prevDigits[id] !== value) {
+                prevDigits[id] = value;
+                el.textContent = value;
+                el.classList.remove('tick-anim');
+                void el.offsetWidth;
+                el.classList.add('tick-anim');
+            }
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            const yearStart = new Date(now.getFullYear(), 0, 1, 0, 0, 0);
+            const target = new Date(2027, 0, 1, 0, 0, 0);
+            const diff = Math.max(0, target - now);
+
+            setAnimatedDigit('days', String(Math.floor(diff / 86400000)).padStart(2, '0'));
+            setAnimatedDigit('hours', String(Math.floor((diff / 3600000) % 24)).padStart(2, '0'));
+            setAnimatedDigit('minutes', String(Math.floor((diff / 60000) % 60)).padStart(2, '0'));
+            setAnimatedDigit('seconds', String(Math.floor((diff / 1000) % 60)).padStart(2, '0'));
+
+            const clockStr = now.toLocaleTimeString('en-GB', { hour12: false });
+            document.getElementById('live-clock').textContent = clockStr;
+
+            const pct = Math.min(100, Math.max(0, ((now - yearStart) / (target - yearStart)) * 100));
+            document.getElementById('year-pct').textContent = pct.toFixed(2) + '%';
+            document.getElementById('year-bar-fill').style.width = pct.toFixed(2) + '%';
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        /* Canvas HiDPI / 4K للنجوم + ورود وقلوب واقعية + ألعاب نارية */
+        const starsCanvas = document.getElementById('stars-canvas');
+        const fxCanvas = document.getElementById('fx-canvas');
+        const sCtx = starsCanvas.getContext('2d');
+        const ctx = fxCanvas.getContext('2d');
+        let stars = [], sparks = [], fallingProps = [], dpr = 1;
+
+        function resizeCanvases() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+            const w = window.innerWidth, h = window.innerHeight;
+            for (const c of [starsCanvas, fxCanvas]) {
+                c.width = Math.floor(w * dpr);
+                c.height = Math.floor(h * dpr);
+            }
+            sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            stars = Array.from({ length: 120 }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 1.7 + 0.4,
+                a: Math.random(),
+                da: (Math.random() * 0.018 + 0.005) * (Math.random() < 0.5 ? 1 : -1)
+            }));
+        }
+
+        function drawRealisticHeart(c, size, hueBase, alpha) {
+            c.save();
+            c.globalAlpha = alpha;
+            const g = c.createRadialGradient(-size * 0.25, -size * 0.3, size * 0.1, 0, 0, size * 1.15);
+            g.addColorStop(0, '#fff4f8');
+            g.addColorStop(0.28, hueBase);
+            g.addColorStop(1, '#5e0b24');
+            c.fillStyle = g;
+            c.shadowColor = 'rgba(255, 64, 120, 0.55)';
+            c.shadowBlur = size * 0.55;
+            c.beginPath();
+            c.moveTo(0, size * 0.35);
+            c.bezierCurveTo(-size * 0.95, -size * 0.35, -size * 0.55, -size * 1.05, 0, -size * 0.45);
+            c.bezierCurveTo(size * 0.55, -size * 1.05, size * 0.95, -size * 0.35, 0, size * 0.35);
+            c.closePath();
+            c.fill();
+            c.restore();
+        }
+
+        function drawRealisticRose(c, size, palette, alpha) {
+            c.save();
+            c.globalAlpha = alpha;
+            c.shadowColor = 'rgba(180, 20, 60, 0.45)';
+            c.shadowBlur = size * 0.4;
+
+            for (const dir of [-1, 1]) {
+                c.save();
+                c.rotate(dir * 0.65);
+                const lg = c.createLinearGradient(0, size * 0.3, 0, size * 1.05);
+                lg.addColorStop(0, '#2e7d32');
+                lg.addColorStop(1, '#0f3817');
+                c.fillStyle = lg;
+                c.beginPath();
+                c.ellipse(0, size * 0.72, size * 0.26, size * 0.48, 0, 0, Math.PI * 2);
+                c.fill();
+                c.restore();
+            }
+
+            const layers = [
+                { count: 6, radius: size * 0.68, rot: 0.2, shade: palette.outer },
+                { count: 5, radius: size * 0.46, rot: 0.7, shade: palette.mid },
+                { count: 4, radius: size * 0.24, rot: 1.2, shade: palette.inner }
+            ];
+
+            for (const layer of layers) {
+                for (let i = 0; i < layer.count; i++) {
+                    const a = (Math.PI * 2 * i) / layer.count + layer.rot;
+                    c.save();
+                    c.rotate(a);
+                    const pg = c.createRadialGradient(-layer.radius * 0.2, -layer.radius * 0.25, 1, 0, 0, layer.radius);
+                    pg.addColorStop(0, palette.highlight);
+                    pg.addColorStop(0.55, layer.shade);
+                    pg.addColorStop(1, palette.shadow);
+                    c.fillStyle = pg;
+                    c.beginPath();
+                    c.ellipse(layer.radius * 0.45, 0, layer.radius * 0.52, layer.radius * 0.38, 0, 0, Math.PI * 2);
+                    c.fill();
+                    c.restore();
+                }
+            }
+            c.restore();
+        }
+
+        const rosePalettes = [
+            { highlight: '#ffd6e4', mid: '#e11d48', outer: '#be123c', inner: '#fb7185', shadow: '#4c0519' },
+            { highlight: '#fff3c4', mid: '#f59e0b', outer: '#d97706', inner: '#fcd34d', shadow: '#451a03' },
+            { highlight: '#fce7f3', mid: '#db2777', outer: '#9d174d', inner: '#f472b6', shadow: '#500724' }
+        ];
+
+        function spawnFallingProp() {
+            if (fallingProps.length > 26) return;
+            const isRose = Math.random() < 0.55;
+            fallingProps.push({
+                type: isRose ? 'rose' : 'heart',
+                x: Math.random() * window.innerWidth,
+                y: -36,
+                vy: Math.random() * 1.1 + 0.85,
+                swayAmp: Math.random() * 1.2 + 0.5,
+                swayPhase: Math.random() * Math.PI * 2,
+                rot: Math.random() * Math.PI * 2,
+                vRot: (Math.random() - 0.5) * 0.025,
+                size: Math.random() * 12 + 16,
+                alpha: Math.random() * 0.25 + 0.72,
+                color: isRose
+                    ? rosePalettes[Math.floor(Math.random() * rosePalettes.length)]
+                    : (Math.random() < 0.5 ? '#ff2a6d' : '#ff7eb3')
+            });
+        }
+        setInterval(spawnFallingProp, 460);
+
+        function createBurst(x, y, count = 38) {
+            const colors = ['#ffd700', '#ff7eb3', '#7afcff', '#ff3b7f', '#ffffff'];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+                const speed = Math.random() * 5.2 + 2;
+                sparks.push({
+                    kind: i % 6 === 0 ? 'heart' : 'spark',
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    decay: Math.random() * 0.022 + 0.015,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 3.2 + 1.5
+                });
+            }
+        }
+
+        function launchFireworksBurst(times = 5) {
+            for (let i = 0; i < times; i++) {
+                setTimeout(() => {
+                    createBurst(
+                        Math.random() * window.innerWidth * 0.8 + window.innerWidth * 0.1,
+                        Math.random() * window.innerHeight * 0.48 + 60,
+                        40
+                    );
+                }, i * 210);
+            }
+        }
+
+        function renderFrame() {
+            const w = window.innerWidth, h = window.innerHeight;
+
+            sCtx.clearRect(0, 0, w, h);
+            for (const st of stars) {
+                st.a += st.da;
+                if (st.a <= 0.1 || st.a >= 1) st.da *= -1;
+                sCtx.beginPath();
+                sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+                sCtx.fillStyle = `rgba(255, 255, 255, ${st.a})`;
+                sCtx.fill();
+            }
+
+            ctx.clearRect(0, 0, w, h);
+
+            fallingProps = fallingProps.filter(p => p.y < h + 60);
+            for (const p of fallingProps) {
+                p.y += p.vy;
+                p.swayPhase += 0.025;
+                p.x += Math.sin(p.swayPhase) * p.swayAmp;
+                p.rot += p.vRot;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                if (p.type === 'rose') {
+                    drawRealisticRose(ctx, p.size, p.color, p.alpha);
+                } else {
+                    drawRealisticHeart(ctx, p.size, p.color, p.alpha);
+                }
+                ctx.restore();
+            }
+
+            sparks = sparks.filter(s => s.life > 0);
+            for (const s of sparks) {
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vy += 0.08;
+                s.life -= s.decay;
+                if (s.kind === 'heart') {
+                    drawRealisticHeart(ctx, s.size * 3.1, '#ff3b7f', Math.max(0, s.life));
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, s.life);
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                    ctx.fillStyle = s.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            requestAnimationFrame(renderFrame);
+        }
+
+        window.addEventListener('resize', resizeCanvases);
+        resizeCanvases();
+        renderFrame();
+
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const r = card.getBoundingClientRect();
+                const rx = ((e.clientY - r.top) / r.height - 0.5) * -9;
+                const ry = ((e.clientX - r.left) / r.width - 0.5) * 9;
+                card.style.transform = `perspective(850px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+            });
+            card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+        });
+
+        function openGift(card) {
+            card.classList.add('opened');
+            card.querySelector('.gift-emoji').textContent = '🎊';
+            const r = card.getBoundingClientRect();
+            createBurst(r.left + r.width / 2, r.top + r.height / 2, 26);
+        }
+
+        function openAllGifts() {
+            document.querySelectorAll('.gift-card').forEach((card, i) => {
+                setTimeout(() => openGift(card), i * 160);
+            });
+        }
+
+        function addWish(e) {
+            e.preventDefault();
+            const input = document.getElementById('wish-input');
+            const text = input.value.trim();
+            if (!text) return;
+            const pill = document.createElement('div');
+            pill.className = 'note-pill';
+            pill.textContent = '✨ ' + text;
+            document.getElementById('notes-wall').prepend(pill);
+            input.value = '';
+            launchFireworksBurst(2);
+        }
+
+        function copyFamilyGreeting() {
+            const msg = 'Happy Christmas & عام جديد سعيد يا أغلى الناس: عواد جمعة عبد الجيد ونهى علي محمد أحمد ❤️';
+            navigator.clipboard?.writeText(msg);
+            showToast('📋 تم نسخ تهنئة العيلة');
+        }
+
+        const audio = document.getElementById('christmas-audio');
+        audio.volume = 0.55;
+
+        function tryPlayChristmas() {
+            audio.play().catch(() => {});
+        }
+
+        function toggleAudioMute() {
+            audio.muted = !audio.muted;
+            if (audio.paused && !audio.muted) tryPlayChristmas();
+            document.getElementById('mute-btn').textContent = audio.muted ? '🔊 إلغاء الكتم' : '🔇 كتم / تشغيل الأغنية';
+        }
+
+        window.addEventListener('load', () => {
+            tryPlayChristmas();
+            launchFireworksBurst(3);
+        });
+
+        document.addEventListener('click', (e) => {
+            createBurst(e.clientX, e.clientY, 24);
+            tryPlayChristmas();
+        });
+    </script>
+</body>
+</html>
